@@ -1,0 +1,29 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "personal-memory"
+version = "0.1.0"
+description = "Local-first personal semantic memory MCP server and CLI backed by SQLite, sqlite-vec, FTS5, and fastembed."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "fastembed>=0.4.0",
+    "mcp>=2.0.0",
+    "sqlite-vec>=0.1.6",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+personal-memory = "personal_memory.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/personal_memory"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

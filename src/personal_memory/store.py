@@ -28,7 +28,10 @@ from .secrets import assert_no_secrets
 
 RRF_K = 60
 DEDUP_SIMILARITY_THRESHOLD = 0.88
-MIN_VECTOR_SIMILARITY = 0.25
+# Calibrated for BAAI/bge-small-en-v1.5, where unrelated English sentences
+# typically cluster around 0.35-0.48 cosine similarity while related paraphrases
+# score >= 0.57. FTS5 keyword matches still pass regardless of vector score.
+MIN_VECTOR_SIMILARITY = 0.55
 NON_DECAYING_CATEGORIES = frozenset({"profile", "preference", "fact"})
 GENTLE_DECAY_CATEGORIES = frozenset({"interest", "curiosity", "project"})
 PROFILE_PRIMARY_CATEGORIES = ("profile", "preference")
